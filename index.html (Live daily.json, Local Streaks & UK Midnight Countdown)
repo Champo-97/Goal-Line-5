@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOAL LINE 5 — Daily 5-a-Side Career Goals Puzzle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b1116;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 55%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+    }
+    h1, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .player-card { transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .player-card:hover:not(:disabled) { transform: translateY(-2px); }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.28s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-display font-bold text-lg">
+          5
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-none">
+            GOAL LINE <span class="text-emerald-400">5</span>
+          </h1>
+          <p id="puzzle-subtitle" class="text-[11px] text-slate-400 mt-0.5">Loading daily puzzle...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-3 mr-2 text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+          <span>🔥 Streak: <strong id="stat-streak" class="text-white">0</strong></span>
+          <span class="text-slate-700">|</span>
+          <span>🏆 Wins: <strong id="stat-wins" class="text-emerald-400">0</strong></span>
+        </div>
+        <button id="mode-toggle" onclick="toggleMode()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          Practice Mode
+        </button>
+        <button onclick="openRules()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center justify-center text-sm font-bold" title="How to play">
+          ?
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- Target Banner -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="mode-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              Daily Challenge
+            </span>
+            <span id="puzzle-date" class="text-xs text-slate-400"></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-3">
+            <span class="text-slate-400 text-sm font-medium">Target Career Goals:</span>
+            <span id="target-number" class="font-display text-3xl sm:text-4xl font-bold text-white">—</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 flex items-center justify-between sm:justify-end gap-5">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">±5% Win Zone</div>
+            <div id="win-range" class="font-display text-lg font-bold text-emerald-400">—</div>
+          </div>
+          <div class="h-8 w-px bg-slate-800"></div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Formation</div>
+            <div class="text-sm font-semibold text-slate-200">2 ATT · 2 MID · 1 DEF</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-a-Side Pitch / Lineup Tray -->
+    <section class="bg-gradient-to-b from-emerald-950/35 to-slate-900/90 border border-emerald-900/40 rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Your 5-a-Side Lineup</h2>
+        <div class="flex items-center gap-3">
+          <span id="selection-count" class="text-xs text-slate-400">0 / 5 selected</span>
+          <button id="clear-btn" onclick="clearLineup()" class="text-xs text-slate-400 hover:text-white underline hidden">Clear</button>
+        </div>
+      </div>
+
+      <div id="lineup-slots" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+
+      <div id="submit-bar" class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+        <p id="helper-text" class="text-xs text-slate-400">
+          Select 2 Attackers, 2 Midfielders, and 1 Defender from the board below.
+        </p>
+        <button id="submit-btn" onclick="submitTeam()" disabled
+          class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-display font-bold text-sm tracking-wide transition
+                 bg-slate-800 text-slate-500 cursor-not-allowed">
+          LOCK IN 5-A-SIDE
+        </button>
+      </div>
+    </section>
+
+    <!-- Result Card -->
+    <section id="result-panel" class="hidden animate-pop bg-slate-900 border-2 rounded-2xl p-5 shadow-2xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div id="result-badge" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider mb-1.5"></div>
+          <h3 id="result-title" class="font-display text-2xl sm:text-3xl font-bold text-white"></h3>
+          <p id="result-subtitle" class="text-sm text-slate-300 mt-1"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="shareResult()" id="share-btn"
+            class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm transition flex items-center gap-2">
+            <span>Share Result</span>
+          </button>
+          <button onclick="startPractice()"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
+            Play Practice Board
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual Target Bar -->
+      <div class="mt-5 pt-4 border-t border-slate-800">
+        <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+          <span>0</span>
+          <span id="gauge-zone-label" class="text-emerald-400 font-semibold">Win Zone</span>
+          <span id="gauge-max-label">Max</span>
+        </div>
+        <div class="relative h-4 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+          <div id="gauge-win-band" class="absolute top-0 bottom-0 bg-emerald-500/30 border-x border-emerald-400"></div>
+          <div id="gauge-target-line" class="absolute top-0 bottom-0 w-0.5 bg-white z-10"></div>
+          <div id="gauge-user-marker" class="absolute top-0 bottom-0 w-2.5 -ml-1 rounded-full z-20 transition-all duration-700"></div>
+        </div>
+        <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+          <div id="optimal-combo-text"></div>
+          <div id="next-reset-text" class="text-slate-500"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Player Pool Board -->
+    <section class="space-y-4 pb-8" id="player-board"></section>
+
+  </main>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl font-bold text-white">How to Play Goal Line 5</h2>
+        <button onclick="closeRules()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+        <li><strong class="text-white">1. Build a 5-a-side team:</strong> Pick <span class="text-rose-400 font-semibold">2 Attackers</span>, <span class="text-sky-400 font-semibold">2 Midfielders</span>, and <span class="text-amber-400 font-semibold">1 Defender</span> from today's 15-player board.</li>
+        <li><strong class="text-white">2. Hit the ±5% Goal Window:</strong> Every player's senior career goals (club + international) are hidden until you submit. Land within <strong class="text-emerald-400">±5%</strong> of the daily target to win.</li>
+        <li><strong class="text-white">3. Don't overshoot:</strong> Going more than 5% over the target is a bust!</li>
+        <li><strong class="text-white">4. Daily midnight reset:</strong> A brand-new board and target go live every day at UK midnight (GMT/BST).</li>
+      </ul>
+      <button onclick="closeRules()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm">
+        Got It — Let's Play
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const SLOTS_CONFIG = [
+      { key: "ATT1", pos: "ATT", label: "Attacker 1" },
+      { key: "ATT2", pos: "ATT", label: "Attacker 2" },
+      { key: "MID1", pos: "MID", label: "Midfielder 1" },
+      { key: "MID2", pos: "MID", label: "Midfielder 2" },
+      { key: "DEF1", pos: "DEF", label: "Defender" },
+    ];
+
+    const POS_STYLES = {
+      ATT: { badge: "bg-rose-500/15 text-rose-300 border-rose-500/30", title: "Attackers (Pick 2)", dot: "bg-rose-400" },
+      MID: { badge: "bg-sky-500/15 text-sky-300 border-sky-500/30", title: "Midfielders (Pick 2)", dot: "bg-sky-400" },
+      DEF: { badge: "bg-amber-500/15 text-amber-300 border-amber-500/30", title: "Defenders (Pick 1)", dot: "bg-amber-400" },
+    };
+
+    let dailyData = null;
+    let allPlayersMaster = [];
+    let currentPuzzle = null;
+    let isPractice = false;
+    let selectedIds = [];
+    let submitted = false;
+    let resetTimerId = null;
+
+    function getStats() {
+      return JSON.parse(localStorage.getItem("gl5_stats") || '{"streak":0,"wins":0,"lastPlayedPuzzle":0}');
+    }
+
+    function saveStats(stats) {
+      localStorage.setItem("gl5_stats", JSON.stringify(stats));
+      renderStatsHeader();
+    }
+
+    function renderStatsHeader() {
+      const s = getStats();
+      document.getElementById("stat-streak").textContent = s.streak;
+      document.getElementById("stat-wins").textContent = s.wins;
+    }
+
+    function getNextUkMidnight() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).formatToParts(now);
+
+      const map = Object.fromEntries(parts.filter(p => p.type !== "literal").map(p => [p.type, p.value]));
+      const ukNowAsUtcMs = Date.UTC(
+        Number(map.year),
+        Number(map.month) - 1,
+        Number(map.day),
+        Number(map.hour),
+        Number(map.minute),
+        Number(map.second)
+      );
+      const nextUkMidnightAsUtcMs = Date.UTC(
+        Number(map.year),
+        Number(map.month) - 1,
+        Number(map.day) + 1,
+        0, 0, 0
+      );
+      const msRemaining = Math.max(0, nextUkMidnightAsUtcMs - ukNowAsUtcMs);
+
+      const zoneLabel = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        timeZoneName: "short",
+      }).formatToParts(now).find(p => p.type === "timeZoneName")?.value || "UK";
+
+      return { msRemaining, zoneLabel };
+    }
+
+    function startResetCountdown(el) {
+      if (resetTimerId) clearInterval(resetTimerId);
+      const tick = () => {
+        const { msRemaining, zoneLabel } = getNextUkMidnight();
+        const totalSec = Math.floor(msRemaining / 1000);
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        el.textContent = `Next puzzle in ${h}:${m}:${s} (00:00 ${zoneLabel})`;
+      };
+      tick();
+      resetTimerId = setInterval(tick, 1000);
+    }
+
+    async function init() {
+      renderStatsHeader();
+      try {
+        const [dailyRes, playersRes] = await Promise.all([
+          fetch("./daily.json?t=" + Date.now()),
+          fetch("./players.json?t=" + Date.now())
+        ]);
+        dailyData = await dailyRes.json();
+        allPlayersMaster = await playersRes.json();
+      } catch (e) {
+        console.error("Failed to load daily.json:", e);
+      }
+      loadDaily();
+    }
+
+    function loadDaily() {
+      isPractice = false;
+      currentPuzzle = dailyData;
+      submitted = false;
+      selectedIds = [];
+
+      const savedRun = JSON.parse(localStorage.getItem("gl5_daily_run") || "null");
+      if (savedRun && savedRun.puzzleNumber === currentPuzzle.puzzleNumber) {
+        selectedIds = savedRun.selectedIds;
+        submitted = true;
+      }
+
+      renderAll();
+      if (submitted) showResultPanel(false);
+    }
+
+    function startPractice() {
+      if (!allPlayersMaster.length) return;
+      isPractice = true;
+      submitted = false;
+      selectedIds = [];
+
+      const pick = (pos) => [...allPlayersMaster.filter(p => p.pos === pos)].sort(() => 0.5 - Math.random()).slice(0, 5);
+      const board = [...pick("ATT"), ...pick("MID"), ...pick("DEF")].map((p, i) => ({ ...p, id: i + 1 }));
+
+      const atts = board.filter(p => p.pos === "ATT");
+      const mids = board.filter(p => p.pos === "MID");
+      const defs = board.filter(p => p.pos === "DEF");
+      const sums = [];
+      for (let i = 0; i < atts.length; i++)
+        for (let j = i + 1; j < atts.length; j++)
+          for (let k = 0; k < mids.length; k++)
+            for (let l = k + 1; l < mids.length; l++)
+              for (let m = 0; m < defs.length; m++)
+                sums.push(atts[i].goals + atts[j].goals + mids[k].goals + mids[l].goals + defs[m].goals);
+
+      sums.sort((a, b) => a - b);
+      const target = sums[Math.floor(sums.length * (0.3 + Math.random() * 0.4))];
+
+      currentPuzzle = {
+        puzzleNumber: "PRACTICE",
+        date: "Unlimited Mode",
+        target,
+        tolerancePct: 5,
+        players: board
+      };
+      renderAll();
+    }
+
+    function toggleMode() {
+      if (isPractice) loadDaily();
+      else startPractice();
+    }
+
+    function getBounds() {
+      const margin = Math.round(currentPuzzle.target * (currentPuzzle.tolerancePct / 100));
+      return { minWin: currentPuzzle.target - margin, maxWin: currentPuzzle.target + margin, margin };
+    }
+
+    function renderAll() {
+      const { minWin, maxWin } = getBounds();
+      document.getElementById("puzzle-subtitle").textContent = isPractice
+        ? "Practice Board · Unlimited Plays"
+        : `Daily Puzzle #${String(currentPuzzle.puzzleNumber).padStart(2, "0")} · Senior Career Goals`;
+      document.getElementById("mode-badge").textContent = isPractice ? "Practice Mode" : `Daily #${currentPuzzle.puzzleNumber}`;
+      document.getElementById("puzzle-date").textContent = currentPuzzle.date;
+      document.getElementById("target-number").textContent = currentPuzzle.target.toLocaleString();
+      document.getElementById("win-range").textContent = `${minWin.toLocaleString()} – ${maxWin.toLocaleString()}`;
+      document.getElementById("mode-toggle").textContent = isPractice ? "Back to Daily" : "Practice Mode";
+
+      if (!submitted) {
+        document.getElementById("result-panel").classList.add("hidden");
+        document.getElementById("submit-bar").classList.remove("hidden");
+      }
+
+      renderLineup();
+      renderBoard();
+    }
+
+    function togglePlayer(id) {
+      if (submitted) return;
+      const player = currentPuzzle.players.find(p => p.id === id);
+      if (!player) return;
+
+      if (selectedIds.includes(id)) {
+        selectedIds = selectedIds.filter(x => x !== id);
+      } else {
+        const limit = player.pos === "DEF" ? 1 : 2;
+        const currentPosPicks = selectedIds.map(sid => currentPuzzle.players.find(p => p.id === sid)).filter(p => p.pos === player.pos);
+        if (currentPosPicks.length >= limit) {
+          selectedIds = selectedIds.filter(sid => sid !== currentPosPicks[0].id);
+        }
+        selectedIds.push(id);
+      }
+      renderLineup();
+      renderBoard();
+    }
+
+    function clearLineup() {
+      if (submitted) return;
+      selectedIds = [];
+      renderLineup();
+      renderBoard();
+    }
+
+    function renderLineup() {
+      const container = document.getElementById("lineup-slots");
+      container.innerHTML = "";
+      const selectedPlayers = selectedIds.map(id => currentPuzzle.players.find(p => p.id === id));
+      const used = new Set();
+
+      SLOTS_CONFIG.forEach(slot => {
+        const match = selectedPlayers.find(p => p && p.pos === slot.pos && !used.has(p.id));
+        if (match) used.add(match.id);
+        const style = POS_STYLES[slot.pos];
+
+        const div = document.createElement("div");
+        if (match) {
+          div.className = `rounded-xl p-3 bg-slate-900 border ${submitted ? "border-emerald-500/50" : "border-slate-700 hover:border-rose-500/50 cursor-pointer"} flex flex-col justify-between min-h-[92px]`;
+          if (!submitted) div.onclick = () => togglePlayer(match.id);
+          div.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${style.badge}">${slot.pos}</span>
+              ${submitted
+                ? `<span class="font-display font-bold text-sm text-emerald-400">${match.goals}</span>`
+                : `<span class="text-[10px] text-slate-500">✕</span>`}
+            </div>
+            <div class="mt-2">
+              <div class="font-semibold text-xs sm:text-sm text-white leading-tight truncate">${match.name}</div>
+              <div class="text-[11px] text-slate-400 truncate mt-0.5">${match.club}</div>
+            </div>
+          `;
+        } else {
+          div.className = "rounded-xl p-3 border border-dashed border-slate-800 bg-slate-950/40 flex flex-col justify-between min-h-[92px]";
+          div.innerHTML = `
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border w-fit opacity-60 ${style.badge}">${slot.pos}</span>
+            <div class="text-xs text-slate-600 font-medium mt-2">${slot.label}</div>
+          `;
+        }
+        container.appendChild(div);
+      });
+
+      document.getElementById("selection-count").textContent = `${selectedIds.length} / 5 selected`;
+      document.getElementById("clear-btn").classList.toggle("hidden", selectedIds.length === 0 || submitted);
+
+      const btn = document.getElementById("submit-btn");
+      if (selectedIds.length === 5 && !submitted) {
+        btn.disabled = false;
+        btn.className = "w-full sm:w-auto px-6 py-2.5 rounded-xl font-display font-bold text-sm tracking-wide transition bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 cursor-pointer";
+      } else {
+        btn.disabled = true;
+        btn.className = "w-full sm:w-auto px-6 py-2.5 rounded-xl font-display font-bold text-sm tracking-wide transition bg-slate-800 text-slate-500 cursor-not-allowed";
+      }
+    }
+
+    function renderBoard() {
+      const board = document.getElementById("player-board");
+      board.innerHTML = "";
+
+      ["ATT", "MID", "DEF"].forEach(pos => {
+        const group = currentPuzzle.players.filter(p => p.pos === pos);
+        const style = POS_STYLES[pos];
+
+        const sec = document.createElement("div");
+        sec.innerHTML = `
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="w-2 h-2 rounded-full ${style.dot}"></span>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">${style.title}</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            ${group.map(p => {
+              const isSelected = selectedIds.includes(p.id);
+              const cardBorder = isSelected
+                ? "border-emerald-400 bg-emerald-950/30 ring-1 ring-emerald-400/50"
+                : "border-slate-800 bg-slate-900/80 hover:border-slate-600";
+              return `
+                <button onclick="togglePlayer(${p.id})" ${submitted ? "disabled" : ""}
+                  class="player-card text-left rounded-xl p-3 border ${cardBorder} flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[10px] font-semibold text-slate-400">${p.nat}</span>
+                    ${submitted
+                      ? `<span class="font-display font-bold text-sm px-2 py-0.5 rounded bg-slate-950 text-emerald-400 border border-emerald-500/30">${p.goals}</span>`
+                      : `<span class="text-[10px] font-semibold ${isSelected ? "text-emerald-400" : "text-slate-600"}">${isSelected ? "PICKED" : "??? GOALS"}</span>`}
+                  </div>
+                  <div class="mt-2">
+                    <div class="font-bold text-sm text-white leading-snug">${p.name}</div>
+                    <div class="text-[11px] text-slate-400 truncate mt-0.5">${p.club}</div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+        board.appendChild(sec);
+      });
+    }
+
+    function findBestCombo() {
+      const atts = currentPuzzle.players.filter(p => p.pos === "ATT");
+      const mids = currentPuzzle.players.filter(p => p.pos === "MID");
+      const defs = currentPuzzle.players.filter(p => p.pos === "DEF");
+      let best = { diff: Infinity, sum: 0, names: [] };
+
+      for (let i = 0; i < atts.length; i++)
+        for (let j = i + 1; j < atts.length; j++)
+          for (let k = 0; k < mids.length; k++)
+            for (let l = k + 1; l < mids.length; l++)
+              for (let m = 0; m < defs.length; m++) {
+                const line = [atts[i], atts[j], mids[k], mids[l], defs[m]];
+                const sum = line.reduce((s, p) => s + p.goals, 0);
+                const diff = Math.abs(sum - currentPuzzle.target);
+                if (diff < best.diff) best = { diff, sum, names: line.map(p => p.name) };
+              }
+      return best;
+    }
+
+    function submitTeam() {
+      if (selectedIds.length !== 5 || submitted) return;
+      submitted = true;
+
+      const total = selectedIds.reduce((sum, id) => sum + currentPuzzle.players.find(p => p.id === id).goals, 0);
+      const { minWin, maxWin } = getBounds();
+      const won = total >= minWin && total <= maxWin;
+
+      if (!isPractice) {
+        localStorage.setItem("gl5_daily_run", JSON.stringify({
+          puzzleNumber: currentPuzzle.puzzleNumber,
+          selectedIds
+        }));
+
+        const stats = getStats();
+        if (stats.lastPlayedPuzzle !== currentPuzzle.puzzleNumber) {
+          stats.lastPlayedPuzzle = currentPuzzle.puzzleNumber;
+          if (won) {
+            stats.wins += 1;
+            stats.streak += 1;
+          } else {
+            stats.streak = 0;
+          }
+          saveStats(stats);
+        }
+      }
+
+      renderLineup();
+      renderBoard();
+      showResultPanel(true);
+    }
+
+    function showResultPanel(scroll) {
+      const total = selectedIds.reduce((sum, id) => sum + currentPuzzle.players.find(p => p.id === id).goals, 0);
+      const target = currentPuzzle.target;
+      const { minWin, maxWin } = getBounds();
+      const diff = total - target;
+      const pctOff = Math.abs((diff / target) * 100).toFixed(1);
+      const won = total >= minWin && total <= maxWin;
+
+      const panel = document.getElementById("result-panel");
+      const badge = document.getElementById("result-badge");
+      const title = document.getElementById("result-title");
+      const subtitle = document.getElementById("result-subtitle");
+
+      panel.classList.remove("hidden", "border-emerald-500", "border-rose-500");
+      document.getElementById("submit-bar").classList.add("hidden");
+
+      if (won) {
+        panel.classList.add("border-emerald-500");
+        badge.className = "inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider mb-1.5 bg-emerald-500/20 text-emerald-300";
+        badge.textContent = diff === 0 ? "🎯 BULLSEYE — EXACT TARGET!" : `✅ ON TARGET (${pctOff}% OFF)`;
+        title.textContent = `${total.toLocaleString()} / ${target.toLocaleString()} Career Goals`;
+        subtitle.textContent = diff === 0
+          ? "Spot on! You hit the exact target number."
+          : `You landed inside the ±5% window (${diff > 0 ? "+" + diff : diff} goals from target).`;
+      } else {
+        panel.classList.add("border-rose-500");
+        badge.className = "inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider mb-1.5 bg-rose-500/20 text-rose-300";
+        badge.textContent = total > maxWin ? `❌ OVERSHOT (+${pctOff}%)` : `❌ FELL SHORT (-${pctOff}%)`;
+        title.textContent = `${total.toLocaleString()} / ${target.toLocaleString()} Career Goals`;
+        subtitle.textContent = total > maxWin
+          ? `Too much firepower — you went ${total - maxWin} goals over the ${maxWin} ceiling.`
+          : `Needed ${minWin - total} more goals to reach the ${minWin} minimum.`;
+      }
+
+      const scaleMax = Math.max(maxWin * 1.35, total * 1.1);
+      const minPct = Math.min(100, (minWin / scaleMax) * 100);
+      const maxPct = Math.min(100, (maxWin / scaleMax) * 100);
+      const targetPct = Math.min(100, (target / scaleMax) * 100);
+      const userPct = Math.min(99, Math.max(1, (total / scaleMax) * 100));
+
+      const band = document.getElementById("gauge-win-band");
+      band.style.left = `${minPct}%`;
+      band.style.width = `${maxPct - minPct}%`;
+      document.getElementById("gauge-target-line").style.left = `${targetPct}%`;
+
+      const marker = document.getElementById("gauge-user-marker");
+      marker.style.left = `${userPct}%`;
+      marker.className = `absolute top-0 bottom-0 w-2.5 -ml-1 rounded-full z-20 ${won ? "bg-emerald-400 shadow-[0_0_10px_#34d399]" : "bg-rose-500"}`;
+
+      document.getElementById("gauge-zone-label").textContent = `Win Zone: ${minWin}–${maxWin}`;
+      document.getElementById("gauge-max-label").textContent = `${Math.round(scaleMax)}`;
+
+      const best = findBestCombo();
+      document.getElementById("optimal-combo-text").innerHTML =
+        `Best possible combo: <strong class="text-slate-200">${best.sum} goals</strong> (${best.names.join(", ")})`;
+
+      const resetEl = document.getElementById("next-reset-text");
+      if (isPractice) {
+        if (resetTimerId) clearInterval(resetTimerId);
+        resetEl.textContent = "";
+      } else {
+        startResetCountdown(resetEl);
+      }
+
+      if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function shareResult() {
+      const picks = selectedIds.map(id => currentPuzzle.players.find(p => p.id === id));
+      const total = picks.reduce((s, p) => s + p.goals, 0);
+      const { minWin, maxWin } = getBounds();
+      const won = total >= minWin && total <= maxWin;
+      const diff = total - currentPuzzle.target;
+      const label = isPractice ? "Practice" : `#${currentPuzzle.puzzleNumber}`;
+
+      const text = [
+        `⚽ GOAL LINE 5 (${label})`,
+        `🎯 Target: ${currentPuzzle.target} (±5%: ${minWin}–${maxWin})`,
+        `${won ? "🟢" : "🔴"} My Total: ${total} (${diff >= 0 ? "+" + diff : diff})`,
+        `📊 ${picks.map(p => `${p.pos}: ${p.goals}`).join(" | ")}`,
+        window.location.href
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("share-btn");
+        btn.innerHTML = "<span>✓ Copied!</span>";
+        setTimeout(() => { btn.innerHTML = "<span>Share Result</span>"; }, 2000);
+      });
+    }
+
+    function openRules() {
+      document.getElementById("rules-modal").classList.remove("hidden");
+      document.getElementById("rules-modal").classList.add("flex");
+    }
+    function closeRules() {
+      document.getElementById("rules-modal").classList.add("hidden");
+      document.getElementById("rules-modal").classList.remove("flex");
+    }
+
+    init();
+  </script>
+</body>
+</html>
