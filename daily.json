@@ -1,0 +1,164 @@
+{
+  "puzzleNumber": 1,
+  "date": "2026-12-19",
+  "timezone": "Europe/London",
+  "target": 965,
+  "tolerancePct": 5,
+  "formation": {
+    "ATT": 2,
+    "MID": 2,
+    "DEF": 1
+  },
+  "players": [
+    {
+      "id": 1,
+      "name": "Erling Haaland",
+      "pos": "ATT",
+      "nat": "Norway",
+      "club": "Dortmund / Man City",
+      "goals": 295,
+      "apps": 350,
+      "peakMarketValueEur": 200000000
+    },
+    {
+      "id": 2,
+      "name": "Harry Kane",
+      "pos": "ATT",
+      "nat": "England",
+      "club": "Tottenham / Bayern Munich",
+      "goals": 445,
+      "apps": 670,
+      "peakMarketValueEur": 150000000
+    },
+    {
+      "id": 3,
+      "name": "Ollie Watkins",
+      "pos": "ATT",
+      "nat": "England",
+      "club": "Brentford / Aston Villa",
+      "goals": 152,
+      "apps": 430,
+      "peakMarketValueEur": 65000000
+    },
+    {
+      "id": 4,
+      "name": "Mohamed Salah",
+      "pos": "ATT",
+      "nat": "Egypt",
+      "club": "Liverpool",
+      "goals": 380,
+      "apps": 680,
+      "peakMarketValueEur": 150000000
+    },
+    {
+      "id": 5,
+      "name": "Jamie Vardy",
+      "pos": "ATT",
+      "nat": "England",
+      "club": "Leicester City",
+      "goals": 248,
+      "apps": 560,
+      "peakMarketValueEur": 20000000
+    },
+    {
+      "id": 6,
+      "name": "Toni Kroos",
+      "pos": "MID",
+      "nat": "Germany",
+      "club": "Bayern Munich / Real Madrid",
+      "goals": 90,
+      "apps": 860,
+      "peakMarketValueEur": 80000000
+    },
+    {
+      "id": 7,
+      "name": "N'Golo Kanté",
+      "pos": "MID",
+      "nat": "France",
+      "club": "Leicester / Chelsea / Al-Ittihad",
+      "goals": 31,
+      "apps": 560,
+      "peakMarketValueEur": 100000000
+    },
+    {
+      "id": 8,
+      "name": "Son Heung-min",
+      "pos": "MID",
+      "nat": "South Korea",
+      "club": "Tottenham Hotspur",
+      "goals": 268,
+      "apps": 690,
+      "peakMarketValueEur": 90000000
+    },
+    {
+      "id": 9,
+      "name": "Martin Ødegaard",
+      "pos": "MID",
+      "nat": "Norway",
+      "club": "Real Sociedad / Arsenal",
+      "goals": 78,
+      "apps": 410,
+      "peakMarketValueEur": 110000000
+    },
+    {
+      "id": 10,
+      "name": "Jack Grealish",
+      "pos": "MID",
+      "nat": "England",
+      "club": "Aston Villa / Man City",
+      "goals": 55,
+      "apps": 430,
+      "peakMarketValueEur": 100000000
+    },
+    {
+      "id": 11,
+      "name": "Andrew Robertson",
+      "pos": "DEF",
+      "nat": "Scotland",
+      "club": "Hull City / Liverpool",
+      "goals": 19,
+      "apps": 510,
+      "peakMarketValueEur": 65000000
+    },
+    {
+      "id": 12,
+      "name": "Harry Maguire",
+      "pos": "DEF",
+      "nat": "England",
+      "club": "Leicester / Man Utd",
+      "goals": 39,
+      "apps": 520,
+      "peakMarketValueEur": 60000000
+    },
+    {
+      "id": 13,
+      "name": "Raphaël Guerreiro",
+      "pos": "DEF",
+      "nat": "Portugal",
+      "club": "Dortmund / Bayern Munich",
+      "goals": 64,
+      "apps": 450,
+      "peakMarketValueEur": 40000000
+    },
+    {
+      "id": 14,
+      "name": "Gabriel Magalhães",
+      "pos": "DEF",
+      "nat": "Brazil",
+      "club": "Lille / Arsenal",
+      "goals": 24,
+      "apps": 300,
+      "peakMarketValueEur": 70000000
+    },
+    {
+      "id": 15,
+      "name": "Marcos Alonso",
+      "pos": "DEF",
+      "nat": "Spain",
+      "club": "Fiorentina / Chelsea / Barcelona",
+      "goals": 52,
+      "apps": 410,
+      "peakMarketValueEur": 40000000
+    }
+  ]
+}
