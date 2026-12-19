@@ -1,0 +1,52 @@
+name: Daily Goal Line 5 Update
+
+on:
+  schedule:
+    # 23:00 UTC (00:00 BST) and 00:00 UTC (00:00 GMT)
+    - cron: "0 23 * * *"
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-puzzle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check UK midnight gate
+        id: uk_gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          UK_HOUR=$(TZ=Europe/London date +%H)
+          echo "UK local hour: $UK_HOUR"
+          if [ "$UK_HOUR" = "00" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.uk_gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate today's UK daily puzzle
+        if: steps.uk_gate.outputs.run == 'true'
+        run: python generate_daily.py
+
+      - name: Commit and push updated daily.json
+        if: steps.uk_gate.outputs.run == 'true'
+        run: |
+          git config user.name "GoalLine5 Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add daily.json players.json
+          git diff --staged --quiet || git commit -m "chore: update daily puzzle $(TZ=Europe/London date +'%Y-%m-%d') UK"
+          git push
