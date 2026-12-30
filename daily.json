@@ -1,8 +1,8 @@
 {
-  "puzzleNumber": 9,
-  "date": "2026-12-28",
+  "puzzleNumber": 10,
+  "date": "2026-12-30",
   "timezone": "Europe/London",
-  "target": 1070,
+  "target": 1040,
   "tolerancePct": 5,
   "formation": {
     "ATT": 2,
@@ -12,153 +12,153 @@
   "players": [
     {
       "id": 1,
-      "name": "Cristiano Ronaldo",
+      "name": "Edin Džeko",
       "pos": "ATT",
-      "nat": "Portugal",
-      "club": "Real Madrid / Al-Nassr",
-      "goals": 925,
-      "apps": 1260,
-      "peakMarketValueEur": 120000000
+      "nat": "Bosnia",
+      "club": "Man City / Roma / Fenerbahçe",
+      "goals": 430,
+      "apps": 970,
+      "peakMarketValueEur": 35000000
     },
     {
       "id": 2,
-      "name": "Kylian Mbappé",
+      "name": "Jamie Vardy",
       "pos": "ATT",
-      "nat": "France",
-      "club": "PSG / Real Madrid",
-      "goals": 365,
-      "apps": 510,
-      "peakMarketValueEur": 200000000
+      "nat": "England",
+      "club": "Leicester City",
+      "goals": 248,
+      "apps": 560,
+      "peakMarketValueEur": 20000000
     },
     {
       "id": 3,
-      "name": "Olivier Giroud",
+      "name": "Michail Antonio",
       "pos": "ATT",
-      "nat": "France",
-      "club": "Arsenal / Chelsea / AC Milan",
-      "goals": 345,
-      "apps": 880,
-      "peakMarketValueEur": 32000000
+      "nat": "Jamaica",
+      "club": "West Ham United",
+      "goals": 124,
+      "apps": 540,
+      "peakMarketValueEur": 18000000
     },
     {
       "id": 4,
-      "name": "Danny Welbeck",
+      "name": "Robert Lewandowski",
       "pos": "ATT",
-      "nat": "England",
-      "club": "Man Utd / Arsenal / Brighton",
-      "goals": 118,
-      "apps": 490,
-      "peakMarketValueEur": 22000000
-    },
-    {
-      "id": 5,
-      "name": "Callum Wilson",
-      "pos": "ATT",
-      "nat": "England",
-      "club": "Bournemouth / Newcastle",
-      "goals": 156,
-      "apps": 410,
-      "peakMarketValueEur": 28000000
-    },
-    {
-      "id": 6,
-      "name": "Bruno Fernandes",
-      "pos": "MID",
-      "nat": "Portugal",
-      "club": "Sporting CP / Man Utd",
-      "goals": 195,
-      "apps": 590,
+      "nat": "Poland",
+      "club": "Bayern Munich / Barcelona",
+      "goals": 695,
+      "apps": 940,
       "peakMarketValueEur": 90000000
     },
     {
-      "id": 7,
-      "name": "N'Golo Kanté",
+      "id": 5,
+      "name": "Romelu Lukaku",
+      "pos": "ATT",
+      "nat": "Belgium",
+      "club": "Inter / Everton / Napoli",
+      "goals": 395,
+      "apps": 790,
+      "peakMarketValueEur": 100000000
+    },
+    {
+      "id": 6,
+      "name": "Steven Gerrard",
       "pos": "MID",
-      "nat": "France",
-      "club": "Leicester / Chelsea / Al-Ittihad",
-      "goals": 31,
-      "apps": 560,
+      "nat": "England",
+      "club": "Liverpool",
+      "goals": 212,
+      "apps": 850,
+      "peakMarketValueEur": 40000000
+    },
+    {
+      "id": 7,
+      "name": "Jack Grealish",
+      "pos": "MID",
+      "nat": "England",
+      "club": "Aston Villa / Man City",
+      "goals": 55,
+      "apps": 430,
       "peakMarketValueEur": 100000000
     },
     {
       "id": 8,
-      "name": "Martin Ødegaard",
+      "name": "Toni Kroos",
       "pos": "MID",
-      "nat": "Norway",
-      "club": "Real Sociedad / Arsenal",
-      "goals": 78,
-      "apps": 410,
-      "peakMarketValueEur": 110000000
+      "nat": "Germany",
+      "club": "Bayern Munich / Real Madrid",
+      "goals": 90,
+      "apps": 860,
+      "peakMarketValueEur": 80000000
     },
     {
       "id": 9,
-      "name": "Granit Xhaka",
+      "name": "Declan Rice",
       "pos": "MID",
-      "nat": "Switzerland",
-      "club": "Arsenal / Bayer Leverkusen",
-      "goals": 52,
-      "apps": 620,
-      "peakMarketValueEur": 50000000
+      "nat": "England",
+      "club": "West Ham / Arsenal",
+      "goals": 32,
+      "apps": 400,
+      "peakMarketValueEur": 120000000
     },
     {
       "id": 10,
-      "name": "Frank Lampard",
+      "name": "Luka Modrić",
       "pos": "MID",
-      "nat": "England",
-      "club": "Chelsea",
-      "goals": 303,
-      "apps": 910,
-      "peakMarketValueEur": 60000000
+      "nat": "Croatia",
+      "club": "Tottenham / Real Madrid",
+      "goals": 115,
+      "apps": 950,
+      "peakMarketValueEur": 55000000
     },
     {
       "id": 11,
-      "name": "Leighton Baines",
-      "pos": "DEF",
-      "nat": "England",
-      "club": "Everton",
-      "goals": 45,
-      "apps": 520,
-      "peakMarketValueEur": 20000000
-    },
-    {
-      "id": 12,
-      "name": "Marcos Alonso",
+      "name": "Gerard Piqué",
       "pos": "DEF",
       "nat": "Spain",
-      "club": "Fiorentina / Chelsea / Barcelona",
-      "goals": 52,
-      "apps": 410,
+      "club": "Barcelona",
+      "goals": 61,
+      "apps": 720,
       "peakMarketValueEur": 40000000
     },
     {
-      "id": 13,
-      "name": "Gabriel Magalhães",
+      "id": 12,
+      "name": "Andrew Robertson",
       "pos": "DEF",
-      "nat": "Brazil",
-      "club": "Lille / Arsenal",
-      "goals": 24,
-      "apps": 300,
-      "peakMarketValueEur": 70000000
+      "nat": "Scotland",
+      "club": "Hull City / Liverpool",
+      "goals": 19,
+      "apps": 510,
+      "peakMarketValueEur": 65000000
+    },
+    {
+      "id": 13,
+      "name": "Raphaël Guerreiro",
+      "pos": "DEF",
+      "nat": "Portugal",
+      "club": "Dortmund / Bayern Munich",
+      "goals": 64,
+      "apps": 450,
+      "peakMarketValueEur": 40000000
     },
     {
       "id": 14,
-      "name": "Sergio Ramos",
+      "name": "Harry Maguire",
       "pos": "DEF",
-      "nat": "Spain",
-      "club": "Real Madrid / Sevilla",
-      "goals": 140,
-      "apps": 1000,
-      "peakMarketValueEur": 50000000
+      "nat": "England",
+      "club": "Leicester / Man Utd",
+      "goals": 39,
+      "apps": 520,
+      "peakMarketValueEur": 60000000
     },
     {
       "id": 15,
-      "name": "Trent Alexander-Arnold",
+      "name": "Kyle Walker",
       "pos": "DEF",
       "nat": "England",
-      "club": "Liverpool",
-      "goals": 26,
-      "apps": 390,
-      "peakMarketValueEur": 80000000
+      "club": "Tottenham / Man City",
+      "goals": 14,
+      "apps": 690,
+      "peakMarketValueEur": 50000000
     }
   ]
 }
